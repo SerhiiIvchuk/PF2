@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Перші 60 секунд — тренажер домедичної допомоги</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --p: #ffffff;
+      --p2: #efede8;
+      --i: #22252a;
+      --m: #666b73;
+      --bd: #e2dfd7;
+      --accent: #3d5a80;
+      --accent-soft: #ebeef3;
+      --r: #b84a39;
+      --r-soft: #f9ecea;
+      --g: #2d6a4f;
+      --g-soft: #eaf3ee;
+      --a: #9c6b19;
+      --a-soft: #f8f2e4;
+      --shadow: 0 1px 3px rgba(34, 37, 42, 0.05);
+      --shadow-lg: 0 4px 14px rgba(34, 37, 42, 0.08);
+      --rad: 12px;
+      --rad-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1729;
+      --p: #162642;
+      --p2: #1f3357;
+      --i: #e8eef6;
+      --m: #9eb0c9;
+      --bd: #294068;
+      --accent: #74a9e8;
+      --accent-soft: rgba(116, 169, 232, 0.14);
+      --r: #e57368;
+      --r-soft: rgba(229, 115, 104, 0.14);
+      --g: #52b788;
+      --g-soft: rgba(82, 183, 136, 0.14);
+      --a: #eab354;
+      --a-soft: rgba(234, 179, 84, 0.14);
+      --shadow: 0 2px 8px rgba(4, 10, 22, 0.35);
+      --shadow-lg: 0 8px 22px rgba(4, 10, 22, 0.5);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--i);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.5;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header, main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      border-bottom: 1px solid var(--bd);
+      background: var(--bg);
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.015em;
+      margin-right: auto;
+      cursor: pointer;
+    }
+
+    button, input {
+      font: inherit;
+      color: var(--i);
+      background: var(--p);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad-sm);
+      padding: 8px 13px;
+      min-height: 40px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--p2);
+      border-color: var(--m);
+    }
+
+    button.active-theme {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    svg.ic {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+      flex: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+      filter: brightness(1.06);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: var(--r);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--r);
+      filter: brightness(1.06);
+      border-color: transparent;
+    }
+
+    .home {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    aside {
+      position: sticky;
+      top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .box, .card {
+      background: var(--p);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+
+
+    .pts-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--g);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pts-award-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--rad-sm);
+      background: var(--g-soft);
+      border: 1px solid var(--g);
+      color: var(--g);
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .header-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--rad-sm);
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-score b {
+      color: var(--g);
+    }
+
+    .progress-summary {
+      background: var(--p);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-tab {
+      min-height: 34px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--rad-sm);
+      background: var(--p);
+      color: var(--m);
+      border: 1px solid var(--bd);
+    }
+
+    .filter-tab.active {
+      background: var(--i);
+      color: var(--bg);
+      border-color: var(--i);
+    }
+
+    .list {
+      background: var(--p);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      text-align: left;
+      font-weight: 400;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--bd);
+      border-left: 3px solid transparent;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 68px;
+    }
+
+    .card:last-child {
+      border-bottom: none;
+    }
+
+    .card:hover {
+      background: var(--p2);
+      border-left-color: var(--accent);
+      transform: none;
+      box-shadow: none;
+    }
+
+
+    .card.done-row {
+      border-left-color: var(--g);
+    }
+
+    .done-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--g-soft);
+      color: var(--g);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .done-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card.urg-row {
+      border-left-color: var(--r);
+    }
+
+    .card-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--m);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-main h2 {
+      font-size: 16px;
+      margin: 0 0 2px;
+    }
+
+    .card-main p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--m);
+    }
+
+    .card-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--p2);
+      color: var(--m);
+    }
+
+    .pill.urg {
+      background: var(--r-soft);
+      color: var(--r);
+    }
+
+    .pill.ok {
+      background: var(--g-soft);
+      color: var(--g);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 2px 0 6px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+
+    small, .mono {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    small {
+      color: var(--m);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .stat-tile {
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad-sm);
+      padding: 9px 10px;
+    }
+
+    .stat-tile b {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .stat-tile span {
+      font-size: 11px;
+      color: var(--m);
+    }
+
+    .emerg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .emerg-row a {
+      text-decoration: none;
+      color: var(--i);
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad-sm);
+      padding: 8px 4px;
+      font-weight: 700;
+      font-size: 13px;
+      display: block;
+    }
+
+    .emerg-row a span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--m);
+    }
+
+    /* Gameplay */
+    .game {
+      max-width: 600px;
+      margin: 6px auto 24px;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad);
+      background: var(--p);
+      box-shadow: var(--shadow);
+      text-align: center;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .hud div {
+      padding: 9px 6px;
+      border-right: 1px solid var(--bd);
+      font-size: 12px;
+      color: var(--m);
+    }
+
+    .hud div:last-child {
+      border-right: none;
+    }
+
+    .hud b {
+      display: block;
+      font-size: 20px;
+      color: var(--i);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .grid button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 10px;
+      text-align: center;
+      min-height: 92px;
+    }
+
+    .scene-box {
+      background: var(--p);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad);
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .scene {
+      display: block;
+      margin: 0 auto;
+      height: min(44vh, 360px);
+      max-width: 100%;
+    }
+
+    .z {
+      fill: transparent;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+      cursor: pointer;
+    }
+
+    .z:hover {
+      fill: var(--accent-soft);
+    }
+
+    .fb {
+      border: 1px solid var(--r);
+      background: var(--r-soft);
+      border-radius: var(--rad-sm);
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+
+    .fb.ok {
+      border-color: var(--g);
+      background: var(--g-soft);
+    }
+
+    .fb.warn {
+      border-color: var(--a);
+      background: var(--a-soft);
+    }
+
+    .conseq-box {
+      border-left: 4px solid var(--r);
+      background: var(--p2);
+      border-radius: 0 var(--rad-sm) var(--rad-sm) 0;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .big {
+      width: 100%;
+      min-height: 62px;
+      font-size: 17px;
+      border-radius: var(--rad-sm);
+    }
+
+    .shake {
+      animation: s 0.35s;
+    }
+
+    @keyframes s {
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .pulse {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--r);
+      margin: 8px auto;
+      animation: b 0.545s infinite;
+    }
+
+    @keyframes b {
+      50% { opacity: 0.2; }
+    }
+
+    dialog {
+      color: var(--i);
+      background: var(--p);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad);
+      box-shadow: var(--shadow-lg);
+      width: min(680px, 94vw);
+      max-height: 88vh;
+      padding: 20px;
+    }
+
+    dialog::backdrop {
+      background: rgba(10, 18, 35, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    input {
+      width: 100%;
+      margin-bottom: 8px;
+      background: var(--p2);
+    }
+
+    ol, ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .burns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    .burns div {
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad-sm);
+      padding: 8px;
+    }
+
+    .burns svg {
+      width: 100%;
+      max-width: 96px;
+    }
+
+    .prob-bar-row {
+      margin-bottom: 10px;
+    }
+
+    .prob-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .improvised-box {
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad-sm);
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .rating-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .rating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--p2);
+      border: 1px solid var(--bd);
+      border-radius: var(--rad-sm);
+      font-size: 13px;
+    }
+
+    @media (max-width: 780px) {
+      .home { grid-template-columns: 1fr; }
+      aside { position: static; }
+      h1 { font-size: 23px; }
+      .burns { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="logoHome">
+      <svg xmlns="http://www.w3.org/2000/svg"
+     width="75" height="32"
+     viewBox="0 0 75 32">
+  <rect width="75" height="32" fill="#FFFFFF"/>
+  <text x="3" y="23"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+        font-size="21"
+        font-weight="700"
+        letter-spacing="-0.8">
+    <tspan fill="rgb(201,74,74)">Pre</tspan><tspan fill="#2563EB">Fix</tspan>
+  </text>
+</svg>
+    </div>
+    <button id="sun" aria-label="Світла тема" title="Світла тема"></button>
+    <button id="moon" aria-label="Темна тема" title="Темна тема"></button>
+    <span class="header-score" id="hdrScore">Бали: <b>0</b> • 0/10</span>
+    <button id="rb">Рейтинг</button>
+    <button id="jb">Журнал</button>
+    <button id="mb">Пам’ятка</button>
+  </header>
+
+  <main id="app"></main>
+  <dialog id="dlg"></dialog>
+
+  <script>
+    const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
+    const P = {
+      tq: 'M3 9h18v6H3zM8 4l8 16',
+      ph: 'M5 3h4l2 5-3 2c2 3 3 4 6 6l2-3 5 2v4c-9 2-18-7-16-16z',
+      ban: 'M3 14L14 3l7 7-11 11zM10 10l4 4',
+      water: 'M12 2C8 8 5 11 5 15a7 7 0 0014 0c0-4-3-7-7-13z',
+      jar: 'M7 7h10v14H7zM9 3h6v4',
+      ice: 'M12 2v20M3 7l18 10M21 7L3 17',
+      pin: 'M4 20L18 6M16 3l5 5',
+      blanket: 'M3 5h18v14H3zM3 10h18M8 5v14',
+      film: 'M4 4h16v16H4zM8 8h8v8H8z',
+      stick: 'M6 2v20M18 2v20M4 7h16M4 17h16',
+      hand: 'M7 21v-6L4 10l2-1 3 3V3h3v8V4h3v8-6h3v10l-3 5z',
+      eye: 'M2 12q10-12 20 0-10 12-20 0zM9 12h6',
+      x: 'M5 5l14 14M19 5L5 19',
+      sun: 'M12 7a5 5 0 100 10 5 5 0 000-10M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',
+      moon: 'M20 15A9 9 0 119 4a7 7 0 0011 11z'
+    };
+    const ic = n => `<svg class="ic" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+    const burn = n => `<svg viewBox="0 0 90 60" width="90"><path fill="#e9b08f" d="M0 20h90v10H0z"/><path fill="#d98775" d="M0 30h90v18H0z"/><path fill="#f2d37a" d="M0 48h90v12H0z"/>${n == 1 ? '<path fill="#e3342f" d="M20 20h50v7H20z"/>' : n == 2 ? '<path fill="#bfe6f5" stroke="#b42318" stroke-width="2" d="M20 22q10-24 24 0q12-20 26 0z"/>' : '<path fill="#2b2523" d="M18 20h54L62 50H30z"/><path fill="#eee" d="M34 20h20l-5 16H38z"/>'}</svg>`;
+    const burns = () => `<div class="burns">${[['I: почервоніння, біль', 1], ['II: пухирі з рідиною', 2], ['III–IV: білий або темний струп', 3]].map(a => `<div>${burn(a[1])}<br>${a[0]}</div>`).join('')}</div>`;
+
+    const CAT_LABELS = {
+      safety: 'Безпека та виклик 103',
+      bleeding: 'Зупинка кровотечі',
+      airway: 'Дихання та СЛР',
+      trauma: 'Опіки, переломи й холод',
+      speed: 'Швидкість реакції'
+    };
+
+    const IMPROVISED_HTML = `
+      <div class="improvised-box">
+        <h3>Що робити без турнікета (підручні засоби)</h3>
+        <ul>
+          <li><strong>Найкраще — прямий тиск і туге тампонування:</strong> щільно затисніть рану чистим бинтом або тканиною і тисніть усією вагою 10 хвилин.</li>
+          <li><strong>Імпровізована закрутка:</strong> візьміть широку нерозтяжну тканину (4–5 см: косинка, бандана, тканинний ремінь, шматок простирадла), зав’яжіть вузол, покладіть зверху міцну палицю, маркер або ложку як вороток, зав’яжіть ще раз, закрутіть до зупинки крові й зафіксуйте палицю.</li>
+          <li><strong>Заборонено:</strong> тонкий дріт, шнурки, кабель, вузькі мотузки (вони ріжуть тканини й нерви, не перетискаючи артерію).</li>
+        </ul>
+      </div>`;
+
+    const C = (q, o, e, x) => ({ t: 'c', q, o, e, ...x });
+    const Z = (q, z, e, x) => ({ t: 'z', q, z, e, ...x });
+    const M = (q, n, l, e, x) => ({ t: 'm', q, n, l, e, ...x });
+    const H = (q, n, l, e, x) => ({ t: 'h', q, n, l, e, ...x });
+    const R = (q, e, x) => ({ t: 'r', q, n: 20, e, d: .7, cat: 'airway', ...x });
+
+    const call = q => C(q, [
+      ['ph', 'Дзвонити 103, увімкнути гучний зв’язок'],
+      ['x', 'Спершу зняти відео', 'Відео не рятує, а час втрачається.', 'Затримка виклику швидкої на 1–2 хвилини зменшує шанси на порятунок при критичному стані.'],
+      ['x', 'Чекати, поки подзвонить хтось інший', 'Призначте конкретну людину або дзвоніть самі.', 'Через ефект свідка допомогу можуть взагалі не викликати вчасно.']
+    ], 'Диспетчер підкаже дії. Назвіть адресу, що сталося, кількість і стан людей.', { cat: 'safety' });
+
+    const S = [
+      ['Осколкова кровотеча', 1, 'Турнікет, підручні засоби, тепло', 'Після вибуху у чоловіка сильна кровотеча з правого передпліччя.', [
+        C('Що робите насамперед?', [
+          ['eye', 'Оглянути місце: чи безпечно?'],
+          ['hand', 'Одразу бігти до пораненого', 'Повторний удар чи обвал зроблять вас другим постраждалим.', 'Ризик ураження струмом, уламками чи повторним ударом — нікому буде рятувати і вас, і пораненого.'],
+          ['water', 'Дати води', 'Пити не можна, і кров це не спинить.', 'Триває масивна крововтрата, а вода може спричинити ускладнення під час наркозу.']
+        ], 'Власна безпека понад усе. Далі рукавички та допомога.', { cat: 'safety' }),
+        call('Місце безпечне. Наступна дія?'),
+        Z('Кров б’є струменем. Куди накласти турнікет?', [
+          [52, 148, 'На саму рану', 0, 'На рані турнікет не перетисне артерію.', 'Кров продовжить бити з артерії; можлива критична крововтрата за 2–3 хвилини.'],
+          [57, 120, 'На лікоть', 0, 'Суглоб не дає стиснути судину.', 'Кістки суглоба захищають артерію від перетискання — людина втратить свідомість від крововтрати.'],
+          [63, 93, 'На плече, високо й туго', 1],
+          [45, 175, 'Нижче рани', 0, 'Кров іде від серця: перетискати треба вище.', 'Кровотеча не зменшиться, розвинеться геморагічний шок.']
+        ], 'Вище рани, не на суглобі. Якщо джерело неясне — якомога вище на кінцівці.', { d: 1.2, w: [52, 148], cat: 'bleeding' }),
+        C('А якщо під рукою немає турнікета?', [
+          ['ban', 'Прямий тиск руками/тканиною або широка закрутка (4–5 см) з палицею'],
+          ['pin', 'Перетягнути тонким кабелем чи шнурком', 'Тонкі матеріали ріжуть тканини й не перетискають судину.', 'Некроз шкіри, ушкодження нервів та незупинена артеріальна кровотеча.'],
+          ['x', 'Просто чекати на 103 без тиску', 'Без тиску масивна кровотеча загрожує життю за лічені хвилини.', 'Смертельна крововтрата ще до приїзду бригади екстреної допомоги.']
+        ], 'Якщо турнікета немає — тисніть руками з тканиною або робіть широку закрутку з палицею-воротком.', { cat: 'bleeding' }),
+        M('Крутіть вороток, доки кровотеча не спиниться!', 14, 'Крутити вороток', 'Зафіксуйте вороток і запишіть час. Не послаблюйте турнікет.', { d: 1.2, s: 1, cat: 'bleeding' }),
+        C('Кровотечу спинено. Що далі?', [
+          ['blanket', 'Вкрити та ізолювати від землі'],
+          ['tq', 'Послабити турнікет «дати крові»', 'Кровотеча відновиться. Знімають лише медики.', 'Миттєве відновлення кровотечі та повторна декомпенсація стану.'],
+          ['jar', 'Дати алкоголь', 'Алкоголь посилює втрату тепла.', 'Прискорене переохолодження та погіршення згортання крові.']
+        ], 'Гіпотермія погіршує згортання крові. Стежте за станом до приїзду медиків.', { cat: 'bleeding' })
+      ]],
+      ['Опік після вибуху', 0, 'Охолодження, ступені', 'Жінка обпекла кисть. Джерело вогню вже усунуто.', [
+        C('Шкіра вкрита пухирями. Який це ступінь?', [
+          [2, 'Другий'],
+          [1, 'Перший', 'При I ступені лише почервоніння.', 'Недооцінка глибини ураження призводить до неправильного догляду за раною.'],
+          [3, 'Третій–четвертий', 'Там білий або темний струп.', 'Неправильна оцінка глибини опіку.']
+        ], 'Порівняйте: I — почервоніння, II — пухирі, III–IV — глибоке ураження.', { v: [2, 1, 3], cat: 'trauma' }),
+        H('Охолоджуйте прохолодною проточною водою (тримайте кнопку).', 5, 'Лити воду', 'У житті охолоджуйте близько 20 хвилин. Зніміть каблучки до набряку.', { cat: 'trauma' }),
+        C('Чим накрити опік?', [
+          ['ban', 'Чиста неприлипаюча пов’язка'],
+          ['jar', 'Олія або сметана', 'Міф: жир утримує тепло й несе інфекцію.', 'Тепло йде вглиб тканин, опік стає глибшим, зростає ризик нагноєння.'],
+          ['ice', 'Лід', 'Лід додатково травмує тканини.', 'Додаткове холодове ураження судин та погіршення загоєння.'],
+          ['pin', 'Проколоти пухирі', 'Пухир захищає від інфекції.', 'Відкриття воріт для бактеріальної інфекції та сильного болю.']
+        ], 'Накрийте вільно, не відривайте прилиплий одяг.', { cat: 'trauma' })
+      ]],
+      ['Без свідомості, але дихає', 1, 'Дихання, бокове положення', 'Людина лежить і не відповідає. Місце безпечне.', [
+        H('Відкрийте дихальні шляхи. Дивіться, слухайте, відчувайте дихання 10 секунд.', 10, 'Перевіряти дихання', 'Голову трохи закинути, підборіддя підняти.', { cat: 'airway' }),
+        C('Дихає рівно, травми не підозрюєте. Дія?', [
+          ['hand', 'Стабільне бокове положення'],
+          ['water', 'Влити води в рот', 'Вода потрапить у легені.', 'Удушення рідиною або аспіраційна пневмонія, оскільки непритомний не може ковтати.'],
+          ['x', 'Залишити на спині', 'Язик або блювота можуть перекрити дихання.', 'Западіння язика або аспірація блювотних мас і зупинка дихання.']
+        ], 'Бокове положення тримає дихальні шляхи відкритими.', { cat: 'airway' }),
+        call('Людину повернуто на бік. Далі?')
+      ]],
+      ['Зупинка дихання: СЛР', 1, 'Точка і ритм натискань', 'Чоловік непритомний, зрідка судомно хапає повітря.', [
+        C('Ці рідкі «схлипи» означають…', [
+          ['x', 'Агональне дихання: починати СЛР'],
+          ['eye', 'Він дихає, треба чекати', 'Агональне дихання не є нормальним. Чекати смертельно.', 'Без кисню незворотні зміни мозку починаються вже через 4–6 хвилин.'],
+          ['water', 'Він п’яний, хай спить', 'Спершу завжди зупинка серця, доки не доведено інше.', 'Втрата часу на хибне припущення призводить до загибелі людини.']
+        ], 'Немає нормального дихання — потрібна СЛР.', { d: 1, cat: 'airway' }),
+        call('Хто і що робить зараз?'),
+        Z('Куди поставити руки?', [
+          [100, 82, 'Центр грудної клітки', 1],
+          [126, 72, 'Зліва над серцем', 0, 'Тиснути треба по центру, на нижню половину грудини.', 'Перелом ребер без ефективного стискання серця — кров не надходить до мозку.'],
+          [100, 135, 'На живіт', 0, 'Кров не качається, можливе блювання.', 'Травма внутрішніх органів і закидання вмісту шлунка в дихальні шляхи.'],
+          [100, 56, 'Під шиєю', 0, 'Зависоко.', 'Відсутність кровообігу та ризик травмування верхніх відділів.']
+        ], 'Нижня половина грудини, руки прямі.', { d: 1, cat: 'airway' }),
+        R('20 натискань у темпі 100–120 за хвилину. Тап або Пробіл.', 'Глибина 5–6 см, повне розправлення грудей. Без навчання — лише натискання. Не спиняйтесь до медиків або дефібрилятора.')
+      ]],
+      ['Поранення грудної клітки', 1, 'Наліпка, положення', 'Проникна рана праворуч на грудях, дихати важко.', [
+        Z('Закрийте рану.', [
+          [82, 80, 'Рана на грудях', 1],
+          [118, 80, 'Здоровий бік', 0, 'Рана з іншого боку.', 'Повітря продовжить надходити через відкриту рану та стискати легеню.'],
+          [100, 135, 'Живіт', 0, 'Джерело проблеми вище.', 'Розвиток відкритого пневмотораксу та дихальної недостатності.']
+        ], 'Огляньте також спину: там може бути вихідний отвір.', { w: [82, 80], d: .8, cat: 'airway' }),
+        C('Чим закрити?', [
+          ['film', 'Оклюзійна наліпка з клапаном'],
+          ['ban', 'Запхати бинт у рану грудей', 'Грудну клітку не тампонують.', 'Додаткова травма легені та занесення інфекції в плевральну порожнину.'],
+          ['tq', 'Турнікет навколо грудей', 'Це заблокує дихання.', 'Неможливість розширення грудної клітки та швидке задушення.']
+        ], 'Якщо дихання гіршає, відклейте край наліпки, щоб випустити повітря.', { s: 1, d: .8, cat: 'airway' }),
+        C('Людина у свідомості. Положення?', [
+          ['hand', 'Напівсидячи'],
+          ['x', 'Лежачи, ноги догори', 'Дихати стане ще важче.', 'Органи черевної порожнини тиснуть на діафрагму, задишка різко посилюється.'],
+          ['x', 'Ходити по кімнаті', 'Навантаження погіршує стан.', 'Зростає потреба в кисні та ризик втрати свідомості.']
+        ], 'Напівсидяче положення полегшує дихання. 103 терміново.', { cat: 'airway' })
+      ]],
+      ['Перелом під завалом', 0, 'Фіксація, без вправляння', 'Нога деформована. Людина щойно звільнилась з-під легких уламків.', [
+        C('Кістка зміщена. Ваша дія?', [
+          ['hand', 'Не вправляти, фіксувати як є'],
+          ['pin', 'Вправити кістку', 'Можна порвати судини та нерви.', 'Больовий шок, ушкодження магістральних судин і внутрішня кровотеча.'],
+          ['x', 'Змусити стати на ногу', 'Зміщення посилиться.', 'Перетворення закритого перелому на відкритий зі зміщенням уламків.']
+        ], 'Якщо щось важке стискає тіло понад 10 хвилин — не звільняйте самі, чекайте рятувальників (101).', { cat: 'trauma' }),
+        Z('Торкніться суглоба НИЖЧЕ перелому гомілки, який треба знерухомити.', [
+          [83, 272, 'Гомілковостопний', 1],
+          [86, 225, 'Коліно', 0, 'Коліно вище перелому.', 'Нижня частина гомілки залишиться рухомою, уламки травмуватимуть м’язи.'],
+          [88, 170, 'Кульшовий', 0, 'Це далеко вище.', 'Неповна іммобілізація та посилення болю під час транспортування.']
+        ], 'Фіксують два суглоби: вище й нижче (коліно та гомілковостопний).', { w: [84, 248], cat: 'trauma' }),
+        C('Чим фіксувати?', [
+          ['stick', 'Жорсткі шини по боках і бинт'],
+          ['tq', 'Турнікет без кровотечі', 'Без потреби він лише шкодить.', 'Ішемія здорових тканин та ураження нервів кінцівки.'],
+          ['jar', 'Мазь і масаж', 'Масаж зміщує уламки.', 'Додаткове зміщення кісток і посилення крововиливу.']
+        ], 'Перевірте чутливість і колір пальців до та після фіксації.', { cat: 'trauma' })
+      ]],
+      ['Удушення', 1, 'Удари по спині, Геймліх', 'Дорослий за обідом схопився за горло.', [
+        C('Він ще кашляє та говорить. Дія?', [
+          ['hand', 'Заохочувати кашляти'],
+          ['water', 'Дати запити', 'Вода не прибере перешкоду.', 'Вода може перекрити залишковий просвіт дихальних шляхів.'],
+          ['pin', 'Лізти пальцями в горло', 'Можна проштовхнути глибше.', 'Повна обструкція дихальних шляхів і миттєва втрата свідомості.']
+        ], 'Ефективний кашель — найкращий засіб.', { cat: 'airway' }),
+        M('Кашель зник! Нахиліть уперед і зробіть 5 ударів між лопатками.', 5, 'Удар по спині', 'Після кожного удару перевіряйте, чи вийшов предмет.', { d: 1.5, cat: 'airway' }),
+        M('Не допомогло. 5 поштовхів у живіт (Геймліх).', 5, 'Поштовх', 'Кулак між пупком і грудиною, рух усередину й угору. Чергуйте 5 і 5. Втратив свідомість — СЛР.', { d: 1.5, s: 1, cat: 'airway' })
+      ]],
+      ['Кровотеча в паху', 1, 'Тампонування, прямий тиск', 'Глибока рана в паховій складці, турнікет накласти нікуди.', [
+        C('Чим спинити кровотечу?', [
+          ['ban', 'Щільно тампонувати бинтом'],
+          ['tq', 'Турнікет на живіт', 'Неефективно й небезпечно.', 'Втрата часу на марну дію та продовження фатальної кровотечі.'],
+          ['film', 'Накрити плівкою', 'Плівка не створює тиску.', 'Кров вільно витікатиме під плівкою без зупинки.']
+        ], 'Заповнюйте рану до самого джерела. Те саме для основи шиї, не перекриваючи дихання.', { d: 1.3, cat: 'bleeding' }),
+        H('Тисніть обома руками всією вагою. Не відпускайте!', 8, 'Прямий тиск', 'Тиснути щонайменше 10 хвилин без підглядання, потім тиснуча пов’язка.', { d: 1.3, s: 1, cat: 'bleeding' }),
+        call('Тиск триває. Що ще?')
+      ]],
+      ['Переохолодження', 0, 'Зігрівання без міфів', 'Людина довго була в холодному підвалі, мокра, тремтить.', [
+        C('Перша дія в теплішому місці?', [
+          ['blanket', 'Зняти мокрий одяг, дати сухий'],
+          ['ice', 'Розтерти снігом', 'Міф: сніг ще більше охолоджує.', 'Механічне пошкодження замерзлої шкіри та поглиблення гіпотермії.'],
+          ['jar', 'Налити алкоголю', 'Алкоголь розширює судини й забирає тепло.', 'Ілюзія тепла з різким падінням внутрішньої температури тіла.']
+        ], 'Рухайте людину обережно.', { cat: 'trauma' }),
+        Z('Куди насамперед дати тепло?', [
+          [100, 100, 'Тулуб', 1],
+          [47, 170, 'Кисті', 0, 'Холодна кров із кінцівок може повернутися до серця.', 'Різке розширення судин кінцівок може спричинити небезпечне падіння тиску.'],
+          [84, 270, 'Стопи', 0, 'Спершу зігрівають тулуб.', 'Ризик аритмії через повернення холодної крові до центру тіла.']
+        ], 'Ковдри на тулуб і голову, ізоляція від підлоги.', { cat: 'trauma' }),
+        C('Вона повністю при свідомості й ковтає. Напій?', [
+          ['water', 'Теплий солодкий, без алкоголю'],
+          ['jar', 'Горілка', 'Посилює тепловтрату.', 'Прискорене охолодження життєво важливих органів.'],
+          ['x', 'Окріп залпом', 'Опік.', 'Термічний опік слизової рота та стравоходу.']
+        ], 'Викличте 103 при сплутаності, сонливості або припиненні тремтіння.', { cat: 'trauma' })
+      ]],
+      ['Пил або хімікати в очах', 0, 'Промивання очей', 'Після удару поруч в очі потрапив хімічний пил.', [
+        C('Людина хоче потерти очі. Що робите?', [
+          ['eye', 'Не терти, одразу промивати'],
+          ['hand', 'Протерти хусткою', 'Частинки подряпають рогівку.', 'Механічні подряпини рогівки та втирання хімічної речовини вглиб ока.'],
+          ['jar', 'Закапати «нейтралізатор»', 'Хімічна реакція нашкодить ще більше.', 'Виділення тепла при реакції нейтралізації та тяжкий опік ока.']
+        ], 'Сухий порошок спершу обережно струсіть з обличчя.', { cat: 'trauma' }),
+        H('Промивайте від носа до скроні (тримайте кнопку).', 8, 'Промивати око', 'У житті промивайте 15–20 хвилин, щоб вода не текла в інше око.', { cat: 'trauma' }),
+        C('Після промивання біль лишився. Дія?', [
+          ['ban', 'Вільна пов’язка на обидва ока, 103'],
+          ['tq', 'Туга пов’язка з тиском', 'Тиск на око небезпечний.', 'Посилення внутрішнього пошкодження ока та ризик втрати зору.'],
+          ['x', 'Чекати до ранку', 'Хімічний опік ока терміновий.', 'Необоротне помутніння рогівки або сліпота без термінової допомоги.']
+        ], 'Очі рухаються разом, тому закривають обидва. Ведіть людину за руку.', { cat: 'trauma' })
+      ]]
+    ];
+
+    let H0 = [], U = { n: '', c: '' }, mem = {};
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return mem[k]; } };
+    const put = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    H0 = get('h60') || [];
+    U = get('u60') || U;
+
+    const stats = () => {
+      const ok = H0.filter(a => a.ok);
+      const t = new Set(ok.map(a => a.s)).size;
+      const pts = H0.reduce((s, a) => s + a.p, 0);
+      const passedPts = ok.reduce((s, a) => s + a.p, 0);
+      const b = t >= 10 && ok.length >= 12 ? 3 : t >= 6 && pts >= 5000 ? 2 : t >= 3 ? 1 : 0;
+      const cats = {};
+      H0.forEach(h => {
+        if (h.ec) {
+          Object.keys(h.ec).forEach(k => { cats[k] = (cats[k] || 0) + h.ec[k]; });
+        }
+      });
+      const worst = Object.entries(cats).sort((a, b) => b[1] - a[1])[0] || null;
+      return {
+        n: H0.length,
+        ok: ok.length,
+        t,
+        pts,
+        passedPts,
+        b,
+        cats,
+        worst,
+        rank: ['Новачок', 'Практик', 'Рятувальник', 'Інструктор тилу'][t >= 9 ? 3 : t >= 6 ? 2 : t >= 3 ? 1 : 0]
+      };
+    };
+
+    let sound = true, ac;
+    function beep(f, d = .08, type = 'square') {
+      if (!sound) return;
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.value = f; g.gain.value = .07;
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+      } catch (e) {}
+    }
+
+    let G = null, timer;
+    let activeFilter = 'all';
+    const SC_GROUP = ['bleeding', 'trauma', 'airway', 'airway', 'airway', 'trauma', 'airway', 'bleeding', 'trauma', 'trauma'];
+
+
+    function syncHeaderScore() {
+      const el = $('#hdrScore');
+      if (!el) return;
+      const s = stats();
+      el.innerHTML = `Бали: <b>${s.passedPts}</b> • ${s.t}/10`;
+    }
+
+    function home() {
+      clearInterval(timer); G = null;
+      syncHeaderScore();
+      const s = stats();
+      const doneSet = new Set(H0.filter(a => a.ok).map(a => a.s));
+      const weakText = s.worst
+        ? `Найчастіше помилки: <strong>${CAT_LABELS[s.worst[0]] || s.worst[0]}</strong> (${s.worst[1]})`
+        : 'Пройдіть кілька сценаріїв, щоб побачити ваші слабкі місця.';
+
+      const filters = [
+        ['all', 'Усі (10)'],
+        ['bleeding', 'Кровотечі'],
+        ['airway', 'Дихання та СЛР'],
+        ['trauma', 'Опіки і травми']
+      ];
+
+      const visibleScenarios = S.map((c, i) => ({ c, i, grp: SC_GROUP[i] }))
+        .filter(item => activeFilter === 'all' || item.grp === activeFilter);
+
+      app.innerHTML = `<div class="home">
+        <aside>
+          <div class="box">
+            <h1>Допоможи до приїзду медиків</h1>
+            <p><small>Практичний офлайн-тренажер базової домедичної допомоги для цивільних.</small></p>
+            <button class="btn-danger big" style="margin-top:10px" data-go="0">Швидкий старт демо</button>
+          </div>
+          <div class="box">
+            <h3>Перші 60 секунд</h3>
+            <ol>
+              <li>Безпека для себе</li>
+              <li>Масивна кровотеча</li>
+              <li>Свідомість і дихання</li>
+              <li>Виклик 103</li>
+              <li>СЛР або положення й тепло</li>
+            </ol>
+          </div>
+          <div class="box">
+            <h3>${s.rank}</h3>
+            <div class="stat-grid">
+              <div class="stat-tile"><b>${s.n}</b><span>Спроб</span></div>
+              <div class="stat-tile"><b>${s.pts}</b><span>Рейтинг</span></div>
+              <div class="stat-tile"><b>${s.t}/10</b><span>Тем</span></div>
+              <div class="stat-tile"><b>+${s.b}</b><span>До оцінки</span></div>
+            </div>
+            <p><small>${weakText}</small></p>
+          </div>
+          <div class="box">
+            <h3>Екстрені номери</h3>
+            <div class="emerg-row">
+              <a href="tel:103">103<span>Швидка</span></a>
+              <a href="tel:101">101<span>ДСНС</span></a>
+              <a href="tel:112">112<span>Єдиний</span></a>
+            </div>
+          </div>
+        </aside>
+        <section>
+          <div class="progress-summary">
+            <div class="progress-summary-head">
+              <span>Пройдено завдань: <strong>${s.t} з ${S.length}</strong></span>
+              <span>Бали за пройдені завдання: <strong style="color:var(--g)">${s.passedPts}</strong></span>
+            </div>
+            <div class="bar" style="margin:8px 0 0"><i style="width:${Math.round((s.t / S.length) * 100)}%; background:var(--g)"></i></div>
+          </div>
+          <div class="filter-bar">
+            ${filters.map(([id, lbl]) => `<button class="filter-tab ${activeFilter === id ? 'active' : ''}" data-flt="${id}">${lbl}</button>`).join('')}
+          </div>
+          <div class="list">
+            ${visibleScenarios.map(({ c, i }) => {
+              const isDone = doneSet.has(i);
+              return `
+              <button class="card ${isDone ? 'done-row' : (c[1] ? 'urg-row' : '')}" data-go="${i}">
+                ${isDone
+                  ? '<span class="done-check" title="Пройдено"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>'
+                  : `<span class="card-num">${i + 1 < 10 ? '0' : ''}${i + 1}</span>`}
+                <div class="card-main">
+                  <h2>${c[0]}</h2>
+                  <p>${c[3]}</p>
+                  <small>${c[2]}</small>
+                </div>
+                <div class="card-right">
+                  ${isDone ? '<span class="pill ok">✓ Пройдено</span>' : (c[1] ? '<span class="pill urg">Критично</span>' : '<span class="pill">Терміново</span>')}
+                </div>
+              </button>`;
+            }).join('')}
+          </div>
+        </section>
+      </div>`;
+      app.querySelectorAll('[data-flt]').forEach(b => b.onclick = () => { activeFilter = b.dataset.flt; home(); });
+      app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => start(+b.dataset.go));
+      scrollTo(0, 0);
+    }
+
+    function start(i) {
+      G = { i, k: 0, hp: 100, pts: 0, combo: 1, err: 0, errCats: {}, log: [], t0: Date.now(), stop: false };
+      beep(660); step(); clearInterval(timer);
+      let last = Date.now();
+      timer = setInterval(() => {
+        const n = Date.now(), dt = Math.min((n - last) / 1000, .2);
+        last = n;
+        if (!G || G.pause || document.hidden || dlg.open) return;
+        const s = G.s;
+        if (!G.stop) G.hp -= [1, 0, 0, 1, .8, 0, 1, 1.2, 0, 0][G.i] * dt;
+        G.left -= dt;
+        if (G.holding) { G.pr += dt / s.n; prog(); if (G.pr >= 1) return done(); }
+        if (G.left <= 0) {
+          G.left = G.max;
+          fail('Час вийшов. Зволікання погіршує стан постраждалого.', 'Втрата критичного часу може призвести до необоротних змін до прибуття медиків.', 'speed');
+        }
+        if (G && G.hp <= 0) { G.hp = 0; end(); } else hud();
+      }, 100);
+    }
+
+    function hud() {
+      if (!G || !$('#hp')) return;
+      $('#hp').textContent = Math.ceil(G.hp) + '%';
+      $('#bpm').textContent = G.i == 3 ? 0 : Math.round(80 + (100 - G.hp) * .8 + Math.random() * 3);
+      $('#pt').textContent = G.pts;
+      $('#co').textContent = '×' + G.combo;
+      $('#tm').style.width = (G.left / G.max * 100) + '%';
+    }
+
+    function prog() { const p = $('#pr'); if (p) p.style.width = Math.min(G.pr, 1) * 100 + '%'; }
+
+    function body(s) {
+      const w = s.w;
+      return `<div class="scene-box"><svg class="scene" viewBox="0 0 200 300">
+        <g fill="none" stroke="var(--m)" stroke-linecap="round">
+          <path stroke-width="19" d="M73 65L60 110 45 175M127 65L140 110 155 175M87 160L84 270M113 160L116 270"/>
+          <path stroke-width="4" d="M75 60h50l-7 105H82z" fill="var(--p2)"/>
+          <circle cx="100" cy="32" r="21" stroke-width="4"/>
+        </g>
+        ${w ? `<circle cx="${w[0]}" cy="${w[1]}" r="7" fill="var(--r)"/>` : ''}
+        ${s.z.map((z, i) => `<circle class="z" data-z="${i}" tabindex="0" role="button" aria-label="${z[2]}" cx="${z[0]}" cy="${z[1]}" r="13"/>`).join('')}
+      </svg></div>`;
+    }
+
+    function step() {
+      const c = S[G.i], s = c[4][G.k];
+      Object.assign(G, { s, pause: false, holding: false, pr: 0, taps: [], good: 0, max: s.t == 'h' || s.t == 'r' ? 35 : s.t == 'm' ? 15 : 18, bad: false });
+      G.left = G.max;
+      let h = '';
+      if (s.t == 'c') {
+        const o = s.o.map((o, i) => [o, i]).sort(() => Math.random() - .5);
+        h = `<div class="grid">${o.map(([o, i]) => `<button data-o="${i}">${typeof o[0] == 'number' ? burn(o[0]) : ic(o[0])}${o[1]}</button>`).join('')}</div>`;
+      } else if (s.t == 'z') {
+        h = body(s) + '<p><small>Торкніться потрібної зони на схемі</small></p>';
+      } else {
+        h = (s.t == 'r' ? '<div class="pulse"></div><p class="mono" id="rh">Натискань у ритмі: 0/20</p>' : '') +
+          `<div class="bar"><i id="pr" style="width:0;background:var(--g)"></i></div>
+           <button class="big btn-primary" id="act">${s.l || 'Натискати на груди'}</button>`;
+      }
+
+      app.innerHTML = `<div class="game" id="gm">
+        <p><button id="out">← До сценаріїв</button></p>
+        <h2>${c[0]} <small>${G.k + 1}/${c[4].length}</small></h2>
+        ${G.k ? '' : `<p>${c[3]}</p>`}
+        <div class="hud">
+          <div>Стан<b id="hp"></b></div>
+          <div>Пульс<b id="bpm"></b></div>
+          <div>Очки<b id="pt"></b></div>
+          <div>Комбо<b id="co"></b></div>
+        </div>
+        <div class="bar"><i id="tm"></i></div>
+        <div class="box">
+          <h2>${s.q}</h2>
+          <div id="play">${h}</div>
+          <div id="fb" aria-live="polite"></div>
+        </div>
+      </div>`;
+
+      $('#out').onclick = home;
+      hud(); scrollTo(0, 0);
+      app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.o;
+        if (i) fail(s.o[i][2], s.o[i][3], s.cat);
+        else done();
+      });
+      app.querySelectorAll('[data-z]').forEach(e => {
+        const f = () => {
+          const z = s.z[e.dataset.z];
+          if (z[3]) done();
+          else fail(z[2] + ': ' + z[4], z[5], s.cat);
+        };
+        e.onclick = f;
+        e.onkeydown = k => { if (k.key == 'Enter') f(); };
+      });
+      const a = $('#act');
+      if (a) {
+        a.onpointerdown = e => { e.preventDefault(); press(); };
+        a.onpointerup = a.onpointerleave = a.onpointercancel = () => G && (G.holding = false);
+        a.oncontextmenu = e => e.preventDefault();
+      }
+    }
+
+    function press() {
+      if (!G || G.pause) return;
+      const s = G.s;
+      if (s.t == 'h') { G.holding = true; beep(300, .05, 'sine'); }
+      else if (s.t == 'm') {
+        beep(200 + G.pr * 500);
+        G.pr += 1 / s.n; prog();
+        if (G.pr >= .999) done();
+      } else if (s.t == 'r') {
+        const n = performance.now(), p = G.taps.at(-1);
+        G.taps.push(n); beep(440, .04);
+        let msg = 'Тримайте ритм';
+        if (p) {
+          const bpm = Math.round(60000 / (n - p));
+          if (bpm >= 100 && bpm <= 120) { G.good++; msg = bpm + '/хв, добре'; }
+          else {
+            msg = bpm + (bpm < 100 ? '/хв, швидше' : '/хв, повільніше');
+            G.hp = Math.max(1, G.hp - 1); G.combo = 1;
+            G.errCats.airway = (G.errCats.airway || 0) + 1;
+          }
+        }
+        G.pr = G.good / s.n; prog();
+        $('#rh').textContent = `Натискань у ритмі: ${G.good}/20. ${msg}`;
+        if (G.good >= s.n) done();
+      }
+    }
+
+    function fail(why, conseq, cat) {
+      if (!G || G.pause) return;
+      G.err++; G.bad = true; G.combo = 1;
+      const cKey = cat || G.s.cat || 'trauma';
+      G.errCats[cKey] = (G.errCats[cKey] || 0) + 1;
+      G.hp = Math.max(0, G.hp - 12);
+      G.log.push([0, G.s.q, why, conseq || 'Стан постраждалого погіршився, зріс ризик ускладнень.', cKey]);
+      beep(110, .35, 'sawtooth');
+      try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {}
+      const g = $('#gm');
+      g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+      $('#fb').innerHTML = `<div class="fb"><b>Помилка.</b> ${why}</div>`;
+      hud();
+    }
+
+    function done() {
+      if (G.pause) return;
+      G.pause = true; G.holding = false;
+      const s = G.s;
+      const gained = Math.round((100 + G.left * 5) * G.combo);
+      G.pts += gained;
+      if (!G.bad) G.combo = Math.min(G.combo + 1, 5);
+      if (s.s) G.stop = true;
+      G.log.push([1, s.q, s.e]);
+      beep(880, .15, 'sine'); hud();
+      $('#play').style.pointerEvents = 'none';
+      $('#play').querySelectorAll('button').forEach(b => b.disabled = true);
+      $('#fb').innerHTML = `<div class="fb ok"><b>Правильно.</b><span class="pts-badge">+${gained} балів</span><p style="margin-top:6px">${s.e}</p>${s.v ? burns() : ''}</div><button class="big btn-primary" id="nx">Далі →</button>`;
+      $('#nx').onclick = () => { ++G.k < S[G.i][4].length ? step() : end(); };
+      $('#nx').scrollIntoView({ block: 'nearest' });
+    }
+
+    function end() {
+      clearInterval(timer);
+      const g = G; G = null;
+      const win = g.k >= S[g.i][4].length && g.hp > 0;
+      const q = g.hp - g.err * 8;
+      const gr = !win ? 'F' : !g.err && g.hp >= 75 ? 'A+' : q >= 75 ? 'A' : q >= 60 ? 'B' : q >= 45 ? 'C' : q >= 30 ? 'D' : 'F';
+      const sec = Math.round((Date.now() - g.t0) / 1000);
+      const ok = 'A+ABC'.includes(gr) && gr != 'F';
+      H0.push({ d: new Date().toLocaleString('uk-UA'), s: g.i, g: gr, p: g.pts, e: g.err, h: Math.ceil(g.hp), ok, ec: g.errCats });
+      put('h60', H0);
+      syncHeaderScore();
+
+      const errEntries = g.log.filter(l => !l[0]);
+      const worstRun = Object.entries(g.errCats).sort((a, b) => b[1] - a[1])[0];
+      const overallConseq = !win
+        ? 'Через критичну втрату часу або серію помилок стан постраждалого став несумісним із життям до приїзду 103.'
+        : g.err === 0
+          ? 'Усі дії виконано вчасно та без помилок — ризик ускладнень мінімальний, постраждалого стабілізовано.'
+          : `Постраждалий дочекався 103 (${Math.ceil(g.hp)}%), але через помилки можливі ускладнення. Найбільше проблем виникло в блоці: <strong>${CAT_LABELS[worstRun[0]] || worstRun[0]}</strong>.`;
+
+      app.innerHTML = `<div class="game">
+        <div class="box">
+          <span class="pill ${ok ? 'ok' : 'urg'}">${win ? 'Сценарій завершено' : 'Критичний стан'}</span>
+          <h1 style="margin-top:8px">Оцінка ${gr}</h1>
+          <div class="pts-award-banner">
+            <span>Нараховано за проходження: +${g.pts} балів</span>
+            <span>Всього: ${stats().passedPts} балів</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-tile"><b>${sec} с</b><span>Час</span></div>
+            <div class="stat-tile"><b>${Math.ceil(g.hp)}%</b><span>Стан</span></div>
+            <div class="stat-tile"><b>+${g.pts}</b><span>Бали</span></div>
+            <div class="stat-tile"><b>${g.err}</b><span>Помилки</span></div>
+          </div>
+          <div class="fb ${g.err === 0 && win ? 'ok' : 'warn'}">
+            <strong>Прогноз та наслідки:</strong> ${overallConseq}
+          </div>
+        </div>
+
+        ${errEntries.length ? `
+          <div class="box">
+            <h3>Можливі наслідки ваших помилок</h3>
+            ${errEntries.map(l => `<div class="conseq-box"><strong>${l[1]}</strong><br><small>${l[2]}</small><br><b>Наслідок:</b> ${l[3]}</div>`).join('')}
+          </div>` : ''}
+
+        <div class="box">
+          <h3>Розбір рішень</h3>
+          ${g.log.map(l => `<div class="fb ${l[0] ? 'ok' : ''}"><b>${l[0] ? 'Виконано' : 'Помилка'}: ${l[1]}</b><p>${l[2]}</p></div>`).join('')}
+        </div>
+
+        <button class="big btn-danger" id="re">Пройти ще раз</button>
+        <p><button class="big" id="hm">До сценаріїв</button></p>
+      </div>`;
+      $('#re').onclick = () => start(g.i);
+      $('#hm').onclick = home;
+      scrollTo(0, 0);
+    }
+
+    function modal(h) {
+      if (G) G.holding = false;
+      dlg.innerHTML = h + '<p><button id="cl">Закрити</button></p>';
+      dlg.showModal();
+      $('#cl').onclick = () => dlg.close();
+    }
+
+    $('#mb').onclick = () => modal(`
+      <h2>Пам’ятка домедичної допомоги</h2>
+      <ol>
+        <li>Безпека, потім 103.</li>
+        <li>Сильна кровотеча з кінцівки: турнікет вище рани, записати час.</li>
+        <li>Пах, шия, пахва: тампонування та прямий тиск.</li>
+        <li>Немає нормального дихання: СЛР 100–120/хв, 5–6 см.</li>
+        <li>Дихає, але непритомний: на бік.</li>
+        <li>Опік: вода 20 хв, без олії та льоду.</li>
+      </ol>
+      ${IMPROVISED_HTML}
+      <h3>Стадії опіку</h3>
+      ${burns()}
+      <p><small>Навчальний прототип за мотивами наказу МОЗ № 441 і Stop the Bleed. Не замінює практичний курс; зміст має перевірити інструктор.</small></p>
+    `);
+
+    $('#rb').onclick = () => {
+      const s = stats();
+      const maxErr = Math.max(1, ...Object.values(s.cats), 1);
+      const catHtml = Object.keys(CAT_LABELS).map(k => {
+        const val = s.cats[k] || 0;
+        const pct = Math.round((val / maxErr) * 100);
+        return `<div class="prob-bar-row">
+          <div class="prob-bar-head"><span>${CAT_LABELS[k]}</span><span>${val} помилок</span></div>
+          <div class="bar"><i style="width:${pct}%; background:${val ? 'var(--r)' : 'var(--g)'}"></i></div>
+        </div>`;
+      }).join('');
+
+      const perScHtml = S.map((sc, idx) => {
+        const runs = H0.filter(h => h.s === idx);
+        const best = runs.length ? runs.reduce((m, r) => r.p > m.p ? r : m, runs[0]) : null;
+        return `<div class="rating-row">
+          <span>${idx + 1}. ${sc[0]}</span>
+          <span class="mono">${best ? `${best.g} • ${best.p} оч.` : 'Не пройдено'}</span>
+        </div>`;
+      }).join('');
+
+      modal(`
+        <h2>Рейтинг та проблемні зони</h2>
+        <div class="stat-grid">
+          <div class="stat-tile"><b>${s.rank}</b><span>Звання</span></div>
+          <div class="stat-tile"><b>${s.pts}</b><span>Загальні очки</span></div>
+          <div class="stat-tile"><b>${s.t}/10</b><span>Освоєно тем</span></div>
+          <div class="stat-tile"><b>+${s.b}</b><span>Шкільний бонус</span></div>
+        </div>
+        <h3>Де найбільше проблем при проходженні</h3>
+        ${catHtml}
+        <h3>Найкращі результати за темами</h3>
+        <div class="rating-table">${perScHtml}</div>
+      `);
+    };
+
+    $('#jb').onclick = () => {
+      const s = stats(), rows = H0.map(a => `${a.d} | ${S[a.s][0]} | ${a.g} | ${a.p} оч. | помилок ${a.e} | стан ${a.h}%`);
+      modal(`
+        <h2>Журнал проходжень</h2>
+        <input id="un" placeholder="Прізвище та ім’я">
+        <input id="uc" placeholder="Клас або група">
+        <p class="mono">${s.rank}. Спроб ${s.n}, очок ${s.pts}, тем ${s.t}/10, бонус +${s.b}</p>
+        <button class="btn-primary" id="cp">Копіювати звіт учителю</button>
+        <ol>${rows.slice().reverse().map(r => `<li><small>${r}</small></li>`).join('') || 'Ще немає спроб. Пройдіть перший сценарій.'}</ol>
+        <textarea id="rp" hidden rows="8" style="width:100%"></textarea>
+      `);
+      const n = $('#un'), c = $('#uc');
+      n.value = U.n; c.value = U.c;
+      n.oninput = c.oninput = () => { U = { n: n.value, c: c.value }; put('u60', U); };
+      $('#cp').onclick = async e => {
+        const weak = s.worst ? `${CAT_LABELS[s.worst[0]]} (${s.worst[1]} помилок)` : 'немає';
+        const t = `Звіт: ${U.n || '—'}, ${U.c || '—'}\nЗвання: ${s.rank}. Спроб: ${s.n}. Тем: ${s.t}/10. Очки: ${s.pts}\nНайчастіша проблема: ${weak}\nРекомендований додатковий бал: +${s.b}\n\n${rows.join('\n')}`, b = e.target;
+        try {
+          await navigator.clipboard.writeText(t);
+          b.textContent = 'Звіт скопійовано';
+        } catch (x) {
+          const r = $('#rp'); r.hidden = false; r.value = t; r.select();
+          b.textContent = document.execCommand('copy') ? 'Звіт скопійовано' : 'Виділіть і скопіюйте нижче';
+        }
+      };
+    };
+
+    const theme = t => {
+      document.documentElement.dataset.theme = t;
+      put('t60', t);
+      $('#sun').classList.toggle('active-theme', t === 'light');
+      $('#moon').classList.toggle('active-theme', t === 'dark');
+    };
+
+    $('#sun').innerHTML = ic('sun');
+    $('#moon').innerHTML = ic('moon');
+    $('#sun').onclick = () => theme('light');
+    $('#moon').onclick = () => theme('dark');
+    theme(get('t60') || 'light');
+
+    $('#logoHome').onclick = home;
+
+    addEventListener('keydown', e => {
+      if (e.code == 'Space' && G && !G.pause && $('#act') && !dlg.open) {
+        e.preventDefault();
+        if (!e.repeat) press();
+      }
+    });
+    addEventListener('keyup', e => {
+      if (e.code == 'Space' && G && !G.pause && $('#act')) {
+        e.preventDefault(); G.holding = false;
+      }
+    });
+
+    home();
+  </script>
+</body>
+</html>
